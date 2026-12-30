@@ -1,0 +1,9 @@
+/target/
+/dist/
+*.oiplugin
+.DS_Store
+.idea/
+.openidea/
+.vscode/
+.env
+.env.*

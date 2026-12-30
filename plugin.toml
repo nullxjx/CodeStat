@@ -1,0 +1,40 @@
+id = "local.statistic-classic"
+name = "Statistic Classic"
+version = "1.4.0"
+description = "底部代码统计表 · 按语言回看 Git 全部历史或自定义日期内的行数和增删趋势，支持进度显示与取消；支持目录、文件明细和 CSV 导出。"
+authors = ["Local Tools"]
+categories = ["tools"]
+icon = "chart.svg"
+engines.openidea = "^1.27"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:stats", "on-command:*"]
+
+[capabilities]
+required = ["project.read", "storage"]
+optional = ["process:git"]
+
+[capabilities.reasons]
+"process:git" = "仅在打开代码趋势或刷新趋势时调用本地 Git，读取当前提交与第一父链的文本行数和增删量。不拉取、不写入；拒绝不影响常规统计。"
+
+[[contributes.views]]
+id = "stats"
+title = "Statistic Classic"
+location = "bottom"
+icon = "chart.svg"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "project"
+title = "Statistic Classic: 统计整个项目"
+
+[[contributes.commands]]
+id = "selection"
+title = "Statistic Classic: 统计选中范围"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "selection"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "selection"

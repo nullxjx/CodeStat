@@ -1,0 +1,6 @@
+Statistic Classic — local OpenIDEA plugin.
+Includes the OpenIDEA Rust plugin SDK (v0.1.64), Apache License 2.0.
+Copyright 2026 OpenIDEA contributors.
+https://github.com/l0ng-ai/openidea/tree/v0.1.64/sdk/rust/openidea-plugin
+
+This independent implementation is not distributed by or affiliated with JetBrains or jPower8.

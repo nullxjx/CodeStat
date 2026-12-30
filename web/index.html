@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Statistic Classic</title>
+    <link rel="stylesheet" href="table.css" />
+    <link rel="stylesheet" href="trend.css" />
+  </head>
+  <body>
+    <header>
+      <button id="toggle" data-icon="panel" title="显示或隐藏导航栏" aria-label="显示或隐藏导航栏"></button>
+      <button id="scope" aria-haspopup="true" aria-expanded="false" title="切换统计范围">
+        <i data-icon="folder"></i><b id="projectName">统计范围</b><i data-icon="down"></i>
+      </button>
+      <button id="refresh" title="刷新统计" aria-label="刷新统计" data-icon="refresh"></button>
+      <i class="sep"></i>
+      <div class="trail">
+        <button id="back" title="返回上一级 (Esc)" aria-label="返回" data-icon="left" hidden></button
+        ><span id="crumb">类型总览</span>
+      </div>
+      <div id="trendTools" hidden>
+        <select id="language" aria-label="筛选语言">
+          <option value="">全部语言</option>
+        </select>
+        <div id="mode" class="seg">
+          <button data-mode="delta" title="每天相对期初的累计净增行数">净变化</button
+          ><button data-mode="end" title="各语言已提交的物理行数">总行数</button
+          ><button data-mode="churn" title="每天的新增与删除行数">增删</button
+          ><button data-mode="list" title="所有语言的区间对比">明细</button>
+        </div>
+        <select id="period" aria-label="趋势时间范围">
+          <option value="0" selected>全部历史</option>
+          <option value="7">近 7 天</option>
+          <option value="30">近 30 天</option>
+          <option value="90">近 90 天</option>
+          <option value="custom">自定义…</option>
+        </select>
+        <button
+          id="editRange"
+          data-icon="calendar"
+          aria-label="自定义日期范围"
+          aria-haspopup="dialog"
+          title="自定义日期范围"
+        ></button>
+      </div>
+      <label class="query"
+        ><i data-icon="search"></i
+        ><input
+          id="search"
+          placeholder="搜索文件或路径"
+          autocomplete="off"
+          aria-label="搜索文件或路径"
+          spellcheck="false" /><kbd>/</kbd
+        ><button id="clear" data-icon="close" aria-label="清空搜索" title="清空搜索" hidden></button
+      ></label>
+      <button
+        id="display"
+        title="显示选项"
+        aria-label="显示选项"
+        aria-haspopup="true"
+        aria-expanded="false"
+        data-icon="columns"
+      ></button>
+      <button id="csv" title="导出当前结果为 CSV，包含全部列和所有页" aria-label="导出 CSV">
+        <i data-icon="export"></i><span>导出</span>
+      </button>
+      <button id="settings" title="统计设置" aria-label="统计设置" data-icon="gear"></button>
+      <div id="progress" hidden></div>
+    </header>
+    <div class="workspace">
+      <aside id="side">
+        <nav id="primary" aria-label="查看方式"></nav>
+        <div class="legend"><span id="legendTitle">文件类型</span><span id="typeCount"></span></div>
+        <nav id="extensions" aria-label="按扩展名查看"></nav>
+      </aside>
+      <main id="grid" tabindex="-1">
+        <div id="trend" hidden>
+          <div id="trendState" hidden>
+            <i data-icon="trend"></i><strong id="trendTitle"></strong><span id="trendReason"></span>
+            <div id="trendProgress" hidden>
+              <div
+                id="trendTrack"
+                role="progressbar"
+                aria-label="读取提交历史"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <i></i>
+              </div>
+              <span id="trendPercent"></span>
+            </div>
+            <div>
+              <button id="cancelTrend" hidden>取消</button><button id="grant">打开插件权限</button
+              ><button id="retry">重试</button>
+            </div>
+          </div>
+          <div id="trendReport" hidden>
+            <div id="numbers"></div>
+            <div id="chartKey"></div>
+            <div id="plot" tabindex="0" aria-label="代码趋势图，左右方向键切换日期">
+              <svg id="lines" role="img"></svg>
+              <div id="tip" hidden></div>
+            </div>
+            <div id="compare" hidden>
+              <table>
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <table id="table" hidden>
+          <colgroup></colgroup>
+          <thead></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+        <div id="empty">
+          <i data-icon="search"></i><span id="message">正在连接 OpenIDEA…</span
+          ><button id="recover" hidden></button>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span id="status" role="status"></span>
+      <button id="exclude" title="修改排除规则"></button>
+      <button id="skip" title="查看跳过的文件"></button>
+      <span id="note"></span>
+      <div id="pager" hidden>
+        <button id="prev" data-icon="left" aria-label="上一页"></button><span id="page"></span
+        ><button id="next" data-icon="right" aria-label="下一页"></button>
+      </div>
+    </footer>
+    <div class="menu" id="scopes" hidden>
+      <small>统计范围</small>
+      <button id="project"><i data-icon="folder"></i>整个项目</button>
+      <button id="current"><i data-icon="file"></i>当前文件</button>
+      <p>也可在项目树右键统计选中的目录或文件。</p>
+    </div>
+    <div class="menu" id="options" hidden>
+      <div class="menutitle"><strong>显示选项</strong><button id="defaults">重置</button></div>
+      <label><input type="checkbox" id="compact" />紧凑行高</label>
+      <label><input type="checkbox" id="relative" />代码、注释、空行显示百分比</label>
+      <div id="fields"></div>
+    </div>
+    <dialog id="dateRange" aria-labelledby="dateTitle">
+      <form id="dateForm" novalidate>
+        <div class="menutitle">
+          <strong id="dateTitle">自定义日期范围</strong>
+          <button type="button" id="closeDates" aria-label="关闭日期选择" data-icon="close"></button>
+        </div>
+        <div class="settingsBody">
+          <div class="dateFields">
+            <label>开始日期<input type="date" id="fromDate" required min="1970-01-01" /></label>
+            <span>至</span>
+            <label>结束日期<input type="date" id="toDate" required min="1970-01-01" /></label>
+          </div>
+          <div id="quickDates">
+            <button type="button" data-span="month">本月</button>
+            <button type="button" data-span="last">上月</button>
+            <button type="button" data-span="year">今年</button>
+          </div>
+        </div>
+        <section>
+          <span id="dateHint" role="status"></span>
+          <button type="button" id="cancelDates">取消</button>
+          <button id="applyDates" type="submit">应用</button>
+        </section>
+      </form>
+    </dialog>
+    <dialog id="prefs">
+      <form id="form">
+        <div class="menutitle">
+          <strong>统计设置</strong
+          ><button type="button" id="close" aria-label="关闭" data-icon="close"></button>
+        </div>
+        <div class="settingsBody">
+          <label>排除目录<textarea id="dirs" rows="2" maxlength="3000" spellcheck="false"></textarea></label>
+          <label
+            >排除扩展名或文件名<textarea id="types" rows="3" maxlength="3000" spellcheck="false"></textarea>
+          </label>
+          <small>用分号分隔，支持 * 通配符。例如 build;dist;testenv* 。</small>
+          <label class="cap"
+            >单文件大小上限<input type="number" id="max" min="1" max="16" required /> MiB（1–16）</label
+          >
+        </div>
+        <section>
+          <button type="button" id="reset">恢复默认</button><button type="button" id="cancel">取消</button
+          ><button id="apply" type="submit">保存并刷新</button>
+        </section>
+      </form>
+    </dialog>
+    <script src="table.js"></script>
+    <script src="trend.js"></script>
+  </body>
+</html>
