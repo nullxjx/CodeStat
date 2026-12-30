@@ -1,10 +1,10 @@
 id = "local.statistic-classic"
-name = "Statistic Classic"
-version = "1.4.0"
+name = "CodeStat"
+version = "1.5.0"
 description = "底部代码统计表 · 按语言回看 Git 全部历史或自定义日期内的行数和增删趋势，支持进度显示与取消；支持目录、文件明细和 CSV 导出。"
 authors = ["Local Tools"]
 categories = ["tools"]
-icon = "chart.svg"
+icon = "codestat.svg"
 engines.openidea = "^1.27"
 wasm = "dist/plugin.wasm"
 activation = ["on-view:stats", "on-command:*"]
@@ -18,18 +18,18 @@ optional = ["process:git"]
 
 [[contributes.views]]
 id = "stats"
-title = "Statistic Classic"
+title = "CodeStat"
 location = "bottom"
-icon = "chart.svg"
+icon = "codestat-tool.svg"
 web = "web/index.html"
 
 [[contributes.commands]]
 id = "project"
-title = "Statistic Classic: 统计整个项目"
+title = "CodeStat: 统计整个项目"
 
 [[contributes.commands]]
 id = "selection"
-title = "Statistic Classic: 统计选中范围"
+title = "CodeStat: 统计选中范围"
 
 [[contributes.menus]]
 menu = "projectView.context"

@@ -15,6 +15,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
+name = "codestat"
+version = "1.5.0"
+dependencies = [
+ "openidea-plugin",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -178,15 +187,6 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
-]
-
-[[package]]
-name = "statistic-classic"
-version = "1.4.0"
-dependencies = [
- "openidea-plugin",
- "serde",
- "serde_json",
 ]
 
 [[package]]

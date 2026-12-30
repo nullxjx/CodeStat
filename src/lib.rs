@@ -169,7 +169,7 @@ fn candidates(
     Ok((files, partial))
 }
 fn scan(p: &Project, root: &str, scope: &[String], cfg: &Config) -> Result<Report, Error> {
-    let task = host::begin_task("Statistic Classic · 统计代码", true);
+    let task = host::begin_task("CodeStat · 统计代码", true);
     let dirs = patterns(&cfg.dirs);
     let types = patterns(&cfg.types);
     let scopes = scope.iter().map(String::as_str).collect();
@@ -374,7 +374,7 @@ impl Plugin for Classic {
 }
 impl Views for Classic {
     fn render(&mut self, _: &str, _: Option<Viewport>, _: &Invocation) -> Result<View, Error> {
-        Ok(View::message("Statistic Classic"))
+        Ok(View::message("CodeStat"))
     }
     fn handle(&mut self, _: &str, event: ViewEvent, ctx: &Invocation) -> Result<(), Error> {
         let ViewEvent::Message(s) = event else {

@@ -803,4 +803,4 @@ setSidebar();
 if (bridge) {
   bridge.onMessage(receive);
   request("ready");
-} else fail("请在 OpenIDEA 中打开 Statistic Classic。");
+} else fail("请在 OpenIDEA 中打开 CodeStat。");
