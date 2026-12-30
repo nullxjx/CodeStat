@@ -2,6 +2,8 @@
 
 面向 OpenIDEA 的代码统计插件，支持按语言、目录和文件查看代码规模，按自定义日期范围分析 Git 提交历史中的行数变化。
 
+**[下载 CodeStat 1.5.0 安装包（.oiplugin）](https://github.com/nullxjx/CodeStat/releases/download/v1.5.0/CodeStat-1.5.0.oiplugin)** · [版本说明](https://github.com/nullxjx/CodeStat/releases/tag/v1.5.0) · [安装步骤](#安装和使用)
+
 **1.5.0** · 插件、工具窗口和命令统一更名为 **CodeStat**。继续使用原标识 `local.statistic-classic`，可直接覆盖升级旧版，无需先卸载。
 
 适配 OpenIDEA 0.1.64（插件接口 1.27）。无需安装原版 Statistic 或市场里的同名插件。
@@ -47,7 +49,7 @@
 
 ## 安装和使用
 
-1. 在 OpenIDEA 的「设置 → 插件 → 齿轮 → 从插件包文件安装…」选择 CodeStat-1.5.0.oiplugin，不要解压。源码压缩包不是安装包。
+1. 下载 [CodeStat-1.5.0.oiplugin](https://github.com/nullxjx/CodeStat/releases/download/v1.5.0/CodeStat-1.5.0.oiplugin)，无需解压。在 OpenIDEA 中打开「设置 → 插件 → 齿轮 → 从插件包文件安装…」，选择下载的文件。请勿选择源码压缩包。
 2. 本地构建未签名。常规统计只需读取项目（project.read）和保存插件设置（storage）。代码趋势另需可选的 process:git。此项允许执行 Git 程序，OpenIDEA 将其标为高权限；并非强制只读的权限。本版本仅使用下述固定的本地查询，不通过 shell 拼接命令。不授权不影响常规统计。
 3. 打开项目，在底部点 CodeStat，或按 ⌘⇧A 搜索「CodeStat: 统计整个项目」。首次打开会扫描，修改代码后点「刷新」。
 4. 左侧可切换「类型总览」「按目录」「全部文件」或特定扩展名。单击类型或目录打开明细，双击文件打开源码。目录只有一个子目录且无文件时会合并路径。点左上角图标可折叠侧栏，窄窗口可用同一按钮展开。
